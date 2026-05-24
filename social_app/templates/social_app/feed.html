@@ -1,0 +1,148 @@
+{% extends 'social_app/base.html' %}
+{% load static %}
+
+{% block title %}Feed{% endblock %}
+
+{% block content %}
+<div class="feed-grid">
+    <!-- Left Column: Post Creator and Post List -->
+    <div class="feed-column">
+        <!-- Post Creator Form -->
+        <form method="POST" enctype="multipart/form-data" class="create-post-card card">
+            {% csrf_token %}
+            <div class="create-post-header">
+                <div class="avatar-container" style="flex-shrink: 0;">
+                    <img src="{{ user.profile.get_avatar_url }}" alt="{{ user.username }}">
+                </div>
+                <div class="form-group">
+                    {{ post_form.caption }}
+                </div>
+            </div>
+            
+            <!-- Dynamic Image Preview Container -->
+            <div id="post-preview-container" class="preview-container" style="position: relative;">
+                <img id="post-preview-img" src="" alt="Post image preview">
+                <button type="button" id="clear-preview-btn" style="position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.6); color: white; border: none; border-radius: 50%; width: 28px; height: 28px; cursor: pointer; font-weight: bold; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; transition: var(--transition);" title="Remove Photo">&times;</button>
+            </div>
+            
+            <div class="create-post-actions">
+                <div class="file-input-wrapper">
+                    <button type="button" class="file-input-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width: 20px; height: 20px;">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
+                        </svg>
+                        Add Photo
+                    </button>
+                    {{ post_form.image }}
+                </div>
+                <button type="submit" class="btn btn-primary">Share Post</button>
+            </div>
+        </form>
+
+        <!-- Explore mode notice if feed is empty -->
+        {% if is_explore %}
+        <div style="background-color: var(--accent-light); color: var(--accent); padding: 1rem; border-radius: var(--radius-md); font-weight: 500; text-align: center;">
+            🌟 Welcome! Since you aren't following anyone yet, we're showing you trending posts from the community. Follow users on the right to customize your feed!
+        </div>
+        {% endif %}
+
+        <!-- Posts Feed -->
+        {% for post in posts %}
+        <article class="card post-card" data-post-id="{{ post.id }}">
+            <div class="post-header">
+                <a href="{% url 'profile' username=post.author.username %}" class="post-author">
+                    <div class="avatar-container">
+                        <img src="{{ post.author.profile.get_avatar_url }}" alt="{{ post.author.username }}">
+                    </div>
+                    <div>
+                        <span style="font-weight: 600; display: block; font-size: 0.95rem;">
+                            {{ post.author.first_name|default:post.author.username }}
+                        </span>
+                        <span style="font-size: 0.8rem; color: var(--text-secondary);">
+                            @{{ post.author.username }}
+                        </span>
+                    </div>
+                </a>
+                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                    <span class="post-time">{{ post.created_at|timesince }} ago</span>
+                    {% if post.author == user %}
+                    <a href="{% url 'edit_post' pk=post.id %}" style="color: var(--text-secondary);" title="Edit Post">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width: 20px; height: 20px;">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L6.832 19.82a4.5 4.5 0 0 1-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 0 1 1.13-1.897L16.863 4.487Zm0 0L19.5 7.125" />
+                        </svg>
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Post Image -->
+            {% if post.image %}
+            <div class="post-image">
+                <a href="{% url 'post_detail' pk=post.id %}">
+                    <img src="{{ post.image.url }}" alt="Post image" loading="lazy">
+                </a>
+            </div>
+            {% endif %}
+
+            <div class="post-body">
+                <p class="post-caption">{{ post.caption }}</p>
+                
+                <div class="post-footer-actions">
+                    <!-- AJAX Like Button -->
+                    <button class="action-btn like-btn {% if post.id in liked_post_ids %}liked{% endif %}" data-post-id="{{ post.id }}">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width: 22px; height: 22px;">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
+                        </svg>
+                        <span class="likes-counter">{{ post.total_likes }}</span>
+                    </button>
+
+                    <!-- Comments Count button -->
+                    <a href="{% url 'post_detail' pk=post.id %}" class="action-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width: 22px; height: 22px;">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M12 20.25c4.97 0 9-3.694 9-8.25s-4.03-8.25-9-8.25S3 7.444 3 12c0 2.104.859 4.023 2.273 5.48.432.447.74 1.04.586 1.641a4.483 4.483 0 0 1-.92 1.786c-.082.095-.08.24.015.322a.236.236 0 0 0 .325-.015c.606-.594 1.378-1.022 2.22-1.21 1.06-.237 2.164.042 3.128.621A8.967 8.967 0 0 0 12 20.25Z" />
+                        </svg>
+                        <span>{{ post.comments.count }}</span>
+                    </a>
+                </div>
+            </div>
+        </article>
+        {% empty %}
+        <div class="card" style="text-align: center; padding: 3rem; color: var(--text-secondary);">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" style="width: 48px; height: 48px; margin: 0 auto 1rem; opacity: 0.5;">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
+            </svg>
+            <p style="font-weight: 500;">No posts available.</p>
+            <p style="font-size: 0.9rem;">Be the first to share an update with the community!</p>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Right Column: Suggestions Widget -->
+    <div class="widgets-column">
+        <div class="card suggestions-card">
+            <h3 class="widget-title">Who to Follow</h3>
+            <div class="suggestions-list">
+                {% for sug_user in suggested_users %}
+                <div class="suggestion-item">
+                    <a href="{% url 'profile' username=sug_user.username %}" class="user-row">
+                        <div class="avatar-container" style="width: 38px; height: 38px;">
+                            <img src="{{ sug_user.profile.get_avatar_url }}" alt="{{ sug_user.username }}">
+                        </div>
+                        <div>
+                            <span class="name" style="display: block;">{{ sug_user.first_name|default:sug_user.username }}</span>
+                            <span style="font-size: 0.75rem; color: var(--text-secondary);">@{{ sug_user.username }}</span>
+                        </div>
+                    </a>
+                    <!-- AJAX Follow Button -->
+                    <button class="btn btn-primary btn-sm follow-btn" data-username="{{ sug_user.username }}">
+                        Follow
+                    </button>
+                </div>
+                {% empty %}
+                <p style="color: var(--text-secondary); font-size: 0.9rem; text-align: center;">No new suggestions right now.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

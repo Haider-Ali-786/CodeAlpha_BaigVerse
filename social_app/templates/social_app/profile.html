@@ -1,0 +1,95 @@
+{% extends 'social_app/base.html' %}
+{% load static %}
+
+{% block title %}{{ profile_user.username }}'s Profile{% endblock %}
+
+{% block content %}
+<!-- Profile Info Header Card -->
+<div class="card profile-header-card">
+    <div class="profile-avatar-large">
+        <img src="{{ profile_user.profile.get_avatar_url }}" alt="{{ profile_user.username }}" id="avatar-preview-img">
+    </div>
+    
+    <div class="profile-info">
+        <div class="profile-top-row">
+            <h2 class="profile-username">{{ profile_user.username }}</h2>
+            
+            {% if profile_user == user %}
+                <a href="{% url 'edit_profile' %}" class="btn btn-outline">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width: 18px; height: 18px;">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L6.832 19.82a4.5 4.5 0 0 1-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 0 1 1.13-1.897L16.863 4.487Zm0 0L19.5 7.125" />
+                    </svg>
+                    Edit Profile
+                </a>
+            {% else %}
+                <!-- AJAX Follow Button -->
+                {% if is_following %}
+                    <button class="btn btn-outline follow-btn" data-username="{{ profile_user.username }}">Unfollow</button>
+                {% else %}
+                    <button class="btn btn-primary follow-btn" data-username="{{ profile_user.username }}">Follow</button>
+                {% endif %}
+            {% endif %}
+        </div>
+
+        <ul class="profile-stats">
+            <li><strong>{{ posts.count }}</strong> posts</li>
+            <li><strong id="followers-count">{{ profile_user.profile.followers_count }}</strong> followers</li>
+            <li><strong id="following-count">{{ profile_user.profile.following_count }}</strong> following</li>
+        </ul>
+
+        <div class="profile-bio">
+            <span style="font-weight: 600; display: block; margin-bottom: 0.25rem;">
+                {{ profile_user.first_name|default:profile_user.username }}
+            </span>
+            {% if profile_user.profile.bio %}
+                <p style="white-space: pre-wrap;">{{ profile_user.profile.bio }}</p>
+            {% else %}
+                <p style="color: var(--text-secondary); font-style: italic;">No bio written yet.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Profile Posts Grid -->
+<h3 class="widget-title" style="margin-top: 3rem; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem;">Posts</h3>
+
+<div class="posts-grid">
+    {% for post in posts %}
+        <a href="{% url 'post_detail' pk=post.id %}" class="post-grid-item">
+            {% if post.image %}
+                <img src="{{ post.image.url }}" alt="Post image" loading="lazy">
+            {% else %}
+                <!-- Fallback card for text-only posts in grid -->
+                <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; padding: 1.5rem; background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%); color: #ffffff; text-align: center;">
+                    <p style="font-size: 0.9rem; font-weight: 500; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;">
+                        {{ post.caption }}
+                    </p>
+                </div>
+            {% endif %}
+            
+            <!-- Hover stats overlay -->
+            <div class="post-grid-overlay">
+                <div class="overlay-stat">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" style="width: 22px; height: 22px;">
+                      <path d="m11.645 20.91-.007-.003-.022-.012a15.247 15.247 0 0 1-.383-.218 25.18 25.18 0 0 1-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3A5.5 5.5 0 0 1 12 5.052 5.5 5.5 0 0 1 16.313 3c2.973 0 5.437 2.322 5.437 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 0 1-4.244 3.17 15.247 15.247 0 0 1-.383.219l-.022.012-.007.004-.003.001a.752.752 0 0 1-.704 0l-.003-.001Z" />
+                    </svg>
+                    <span>{{ post.total_likes }}</span>
+                </div>
+                <div class="overlay-stat">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" style="width: 22px; height: 22px;">
+                      <path fill-rule="evenodd" d="M4.848 2.771A49.144 49.144 0 0 1 12 2.25c2.43 0 4.817.178 7.152.52 1.978.292 3.348 2.024 3.348 3.97v6.02c0 1.946-1.37 3.678-3.348 3.97a48.908 48.908 0 0 1-1.688.181v2.162c0 .885-1.015 1.37-1.683.79l-3.313-2.872a47.534 47.534 0 0 1-3.771-.059A49.12 49.12 0 0 1 2.25 12V6.741c0-1.946 1.37-3.678 3.348-3.97Z" clip-rule="evenodd" />
+                    </svg>
+                    <span>{{ post.comments.count }}</span>
+                </div>
+            </div>
+        </a>
+    {% empty %}
+        <div style="grid-column: 1 / -1; text-align: center; padding: 4rem 2rem; color: var(--text-secondary);">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" style="width: 48px; height: 48px; margin: 0 auto 1rem; opacity: 0.5;">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
+            </svg>
+            <p style="font-weight: 500;">No posts shared yet.</p>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,38 @@
+# Python compiled files
+*.pyc
+__pycache__/
+*.pyo
+*.pyd
+
+# Django cache and collected static files
+staticfiles/
+/static_root/
+
+# Database (keep your local database private)
+db.sqlite3
+
+# Media uploads (exclude user uploaded profile pics & post images)
+media/
+/media_root/
+
+# Environments and venv folders
+.venv/
+venv/
+env/
+ENV/
+dist/
+build/
+
+# Operating System files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE config files
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp

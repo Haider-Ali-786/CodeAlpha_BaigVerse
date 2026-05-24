@@ -1,0 +1,59 @@
+{% extends 'social_app/base.html' %}
+{% load static %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div class="auth-page">
+    <div class="card auth-card">
+        <div class="auth-header">
+            <!-- App Logo Icon -->
+            <div style="display: inline-flex; justify-content: center; margin-bottom: 1rem;">
+                <img src="{% static 'images/logo.png' %}" alt="BaigVerse Logo" style="width: 64px; height: 64px; object-fit: contain; border-radius: var(--radius-sm); filter: drop-shadow(0 0 8px rgba(99, 102, 241, 0.25));">
+            </div>
+            <h1 class="auth-title">BaigVerse</h1>
+            <p class="auth-subtitle">A connected digital social universe.</p>
+        </div>
+
+        <form method="POST" class="auth-form">
+            {% csrf_token %}
+            
+            {% if form.non_field_errors %}
+            <div class="field-error" style="background-color: var(--danger-light); padding: 0.75rem; border-radius: var(--radius-sm); margin-bottom: 0.5rem;">
+                {{ form.non_field_errors }}
+            </div>
+            {% endif %}
+
+            <!-- Username Field -->
+            <div class="form-group">
+                <label for="id_username" style="font-weight: 500; font-size: 0.85rem; margin-bottom: 0.4rem; display: block; color: var(--text-secondary);">
+                    Username
+                </label>
+                <input type="text" name="username" id="id_username" class="form-input" placeholder="Enter username" required autocomplete="username">
+                {% if form.username.errors %}
+                <span class="field-error">{{ form.username.errors }}</span>
+                {% endif %}
+            </div>
+
+            <!-- Password Field -->
+            <div class="form-group">
+                <label for="id_password" style="font-weight: 500; font-size: 0.85rem; margin-bottom: 0.4rem; display: block; color: var(--text-secondary);">
+                    Password
+                </label>
+                <input type="password" name="password" id="id_password" class="form-input" placeholder="Enter password" required autocomplete="current-password">
+                {% if form.password.errors %}
+                <span class="field-error">{{ form.password.errors }}</span>
+                {% endif %}
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="margin-top: 0.5rem; padding: 0.75rem;">
+                Sign In
+            </button>
+        </form>
+
+        <div class="auth-footer">
+            Don't have an account? <a href="{% url 'signup' %}">Create account</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
