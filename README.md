@@ -177,8 +177,8 @@ BaigVerse/
 ## 1️⃣ Clone Repository
 
 ```bash
-git clone https://github.com/yourusername/BaigVerse.git
-cd BaigVerse
+git clone https://github.com/Haider-Ali-786/CodeAlpha_BaigVerse.git
+cd CodeAlpha_BaigVerse
 ```
 
 ---
