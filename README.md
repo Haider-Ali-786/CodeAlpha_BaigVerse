@@ -1,6 +1,7 @@
 <div align="center">
 
 # 🌌 BaigVerse
+
 ### Modern Full-Stack Social Media Platform
 
 <img src="https://img.shields.io/badge/Django-Backend-green?style=for-the-badge&logo=django">
@@ -25,94 +26,116 @@
 
 BaigVerse is a modern full-stack social media platform where users can:
 
-- Create profiles
-- Upload posts with images
-- Like and comment on posts
-- Follow other users
-- Switch between dark/light themes
-- Experience smooth real-time interactions using AJAX
+* Create profiles
+* Upload posts with images
+* Like and comment on posts
+* Follow other users
+* Switch between dark/light themes
+* Experience smooth real-time interactions using AJAX
 
-This project is designed to showcase:
-- Full Stack Development
-- Django Backend Skills
-- Frontend UI/UX Design
-- Database Management
-- Authentication Systems
-- Real-world Social Media Features
+This project showcases:
+
+* Full Stack Development
+* Django Backend
+* Frontend UI/UX
+* Database Management
+* Authentication Systems
+* Real-world Social Media Features
+
+---
+
+# 📸 Screenshots
+
+## 🏠 Home Feed
+
+![Home](image-3.png)
+
+---
+
+## 👤 Profile Page
+
+![Profile](image-1.png)
+
+---
+
+## 🌙 Dark Mode
+
+![Dark Mode](image-2.png)
+
+---
+
+## 🔐 Login Page
+
+![Login](image.png)
 
 ---
 
 # 🔥 Features
 
 ## 🔐 Authentication System
-- User Signup
-- User Login
-- Logout Functionality
-- Secure Password Hashing
-- Session Authentication
+
+* User Signup
+* User Login
+* Logout Functionality
+* Secure Password Hashing
+* Session Authentication
 
 ---
 
 ## 👤 User Profiles
-- Custom User Profiles
-- Profile Picture Upload
-- User Bio
-- Followers & Following Count
-- Edit Profile Page
+
+* Custom User Profiles
+* Profile Picture Upload
+* User Bio
+* Followers & Following Count
+* Edit Profile Feature
 
 ---
 
 ## 📝 Posts System
-- Create Posts
-- Upload Images
-- Edit Posts
-- Delete Posts
-- Responsive Feed Layout
-- Timestamp Support
+
+* Create Posts
+* Upload Images
+* Edit/Delete Posts
+* Responsive Feed Layout
+* Timestamp Support
 
 ---
 
 ## ❤️ Interactive Features
-- AJAX Like/Unlike System
-- Real-Time Comments
-- Delete Comments
-- Dynamic Follow/Unfollow
-- Instant UI Updates Without Reload
+
+* AJAX Like/Unlike System
+* Real-Time Comments
+* Dynamic Follow/Unfollow
+* Instant UI Updates Without Reload
 
 ---
 
 ## 🎨 Modern UI/UX
-- Fully Responsive Design
-- Mobile Friendly
-- Sidebar Navigation
-- Dark/Light Mode
-- Smooth Animations
-- Clean Modern Layout
 
----
-
-# 🖼️ Logo Preview
-
-<p align="center">
-  <img src="logo.png" width="250">
-</p>
+* Fully Responsive Design
+* Mobile Friendly
+* Sidebar Navigation
+* Dark/Light Mode
+* Smooth Animations
+* Clean Modern Layout
 
 ---
 
 # 🛠️ Tech Stack
 
-| Technology | Usage |
-|---|---|
-| Django | Backend Framework |
-| HTML5 | Frontend Structure |
-| CSS3 | Styling |
-| JavaScript | Dynamic Features |
-| SQLite | Database |
-| Pillow | Image Upload Handling |
+| Technology | Usage                 |
+| ---------- | --------------------- |
+| Django     | Backend Framework     |
+| HTML5      | Frontend Structure    |
+| CSS3       | Styling               |
+| JavaScript | Dynamic Features      |
+| SQLite     | Database              |
+| Pillow     | Image Upload Handling |
 
 ---
 
-# 📂 Complete Project Structure
+# 📂 Project Structure
 
 ```bash
 BaigVerse/
@@ -123,7 +146,6 @@ BaigVerse/
 ├── db.sqlite3
 │
 ├── social_project/
-│   ├── __init__.py
 │   ├── settings.py
 │   ├── urls.py
 │   ├── wsgi.py
@@ -131,37 +153,17 @@ BaigVerse/
 │
 ├── social_app/
 │   ├── migrations/
-│   │
 │   ├── templates/
-│   │   └── social_app/
-│   │       ├── base.html
-│   │       ├── feed.html
-│   │       ├── profile.html
-│   │       ├── edit_profile.html
-│   │       ├── post_detail.html
-│   │       ├── edit_post.html
-│   │       ├── post_confirm_delete.html
-│   │       ├── login.html
-│   │       └── signup.html
-│   │
 │   ├── static/
 │   │   ├── css/
-│   │   │   └── style.css
-│   │   │
 │   │   ├── js/
-│   │   │   └── app.js
-│   │   │
 │   │   └── images/
-│   │       └── default_avatar.png
 │   │
-│   ├── __init__.py
-│   ├── admin.py
-│   ├── apps.py
-│   ├── forms.py
 │   ├── models.py
-│   ├── tests.py
+│   ├── views.py
+│   ├── forms.py
 │   ├── urls.py
-│   └── views.py
+│   └── admin.py
 │
 └── media/
     ├── profile_pics/
@@ -189,14 +191,16 @@ python -m venv .venv
 
 ---
 
-## 3️⃣ Activate Virtual Environment
+## 3️⃣ Activate Environment
 
 ### Windows
+
 ```bash
 .venv\Scripts\activate
 ```
 
 ### Linux / Mac
+
 ```bash
 source .venv/bin/activate
 ```
@@ -211,7 +215,7 @@ pip install -r requirements.txt
 
 ---
 
-## 5️⃣ Apply Database Migrations
+## 5️⃣ Apply Migrations
 
 ```bash
 python manage.py migrate
@@ -227,7 +231,7 @@ python manage.py createsuperuser
 
 ---
 
-## 7️⃣ Run Development Server
+## 7️⃣ Run Server
 
 ```bash
 python manage.py runserver
@@ -237,67 +241,24 @@ python manage.py runserver
 
 # 🌐 URLs
 
-| Page | URL |
-|---|---|
-| Home | http://127.0.0.1:8000 |
+| Page        | URL                         |
+| ----------- | --------------------------- |
+| Home        | http://127.0.0.1:8000       |
 | Admin Panel | http://127.0.0.1:8000/admin |
 
 ---
 
 # ❤️ Core Functionalities
 
-✅ Authentication System  
-✅ User Profiles  
-✅ Posts & Comments  
-✅ Like/Unlike System  
-✅ Follow/Unfollow  
-✅ AJAX Operations  
-✅ Dark/Light Theme  
-✅ Image Uploads  
-✅ Responsive UI  
-
----
-
-# 📦 Database Models
-
-## User Profile
-- Username
-- Email
-- Password
-- Bio
-- Profile Picture
-
-## Posts
-- User
-- Caption
-- Post Image
-- Created Date
-
-## Comments
-- User
-- Post
-- Comment Text
-
-## Likes
-- User
-- Post
-
-## Followers
-- Follower User
-- Following User
-
----
-
-# 🔥 AJAX Features
-
-## ❤️ Like System
-Users can like/unlike posts instantly without refreshing the page.
-
-## 👥 Follow System
-Users can follow/unfollow dynamically with real-time counter updates.
-
-## 💬 Comments
-Comments appear instantly with smooth animations.
+✅ Authentication
+✅ User Profiles
+✅ Posts & Comments
+✅ Like System
+✅ Follow System
+✅ AJAX Operations
+✅ Dark/Light Theme
+✅ Image Uploads
+✅ Responsive UI
 
 ---
 
@@ -305,10 +266,11 @@ Comments appear instantly with smooth animations.
 
 BaigVerse supports:
 
-- ☀️ Light Mode
-- 🌑 Dark Mode
+* ☀️ Light Mode
+* 🌑 Dark Mode
 
 Theme preference is stored using:
+
 ```javascript
 localStorage
 ```
@@ -317,7 +279,7 @@ localStorage
 
 # 🧪 Testing
 
-Run all automated tests:
+Run automated tests:
 
 ```bash
 python manage.py test
@@ -325,27 +287,21 @@ python manage.py test
 
 ---
 
-# 🚀 Deployment Guide
+# 🚀 Deployment
 
 BaigVerse can be deployed on:
 
-- Render
-- Railway
-- PythonAnywhere
-- VPS + Nginx + Gunicorn
+* Render
+* Railway
+* PythonAnywhere
+* VPS + Nginx + Gunicorn
 
 ---
 
 # 🔒 Production Security
 
-## settings.py
-
 ```python
 DEBUG = False
-
-ALLOWED_HOSTS = [
-    'yourdomain.com',
-]
 
 SECURE_SSL_REDIRECT = True
 SESSION_COOKIE_SECURE = True
@@ -356,12 +312,12 @@ CSRF_COOKIE_SECURE = True
 
 # 📸 Future Improvements
 
-- 💬 Real-Time Chat
-- 🔔 Notifications
-- 🎥 Stories/Reels
-- 🤖 AI Caption Generator
-- 🌍 Explore Page
-- 📱 Mobile Application
+* 💬 Real-Time Chat
+* 🔔 Notifications
+* 🎥 Stories/Reels
+* 🤖 AI Caption Generator
+* 🌍 Explore Page
+* 📱 Mobile App Version
 
 ---
 
@@ -377,15 +333,16 @@ CSRF_COOKIE_SECURE = True
 
 If you like this project:
 
-⭐ Star the repository  
-🍴 Fork the project  
-🛠️ Contribute to improvements  
+⭐ Star the repository
+🍴 Fork the project
+🛠️ Contribute to improvements
 
 ---
 
 <div align="center">
 
 # 🚀 BaigVerse
+
 ### Connect • Share • Inspire
 
 </div>
